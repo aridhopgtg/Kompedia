@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kompedia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sticky navbar + single-column page container (max 1200px), card grids that collapse 4→2→1. Indigo primary, soft purple secondary, soft blue accent on off-white. */
+:root{--bg:#F8FAFC;--surface:#FFFFFF;--fg:#0F172A;--fg2:#475569;--muted:#64748B;--line:#E2E8F0;--pri:#4F46E5;--pri-h:#4338CA;--pri-soft:#EEF2FF;--on-pri:#FFFFFF;--sec-soft:#EDE9FE;--sec-fg:#6D28D9;--acc-soft:#EFF6FF;--acc-fg:#1D4ED8;--ok-soft:#DCFCE7;--ok-fg:#15803D;--bad-soft:#FEE2E2;--bad-fg:#B91C1C;--warn-soft:#FEF3C7;--warn-fg:#B45309;--dark:#0F172A;--on-dark:#F8FAFC;--on-dark2:#CBD5E1;--sh1:0 1px 2px rgba(15,23,42,.06);--sh2:0 4px 16px rgba(15,23,42,.08);--sh3:0 12px 32px rgba(15,23,42,.12);--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--surface:#131A2E;--fg:#F1F5F9;--fg2:#B6C0D2;--muted:#94A3B8;--line:#27304A;--pri:#818CF8;--pri-h:#A5B4FC;--pri-soft:#1E2347;--on-pri:#0B1020;--sec-soft:#2A2250;--sec-fg:#C4B5FD;--acc-soft:#14264A;--acc-fg:#93C5FD;--ok-soft:#10301F;--ok-fg:#86EFAC;--bad-soft:#3B1517;--bad-fg:#FCA5A5;--warn-soft:#3A2A0C;--warn-fg:#FCD34D;--dark:#070B16;--sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 4px 16px rgba(0,0,0,.35);--sh3:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1020;--surface:#131A2E;--fg:#F1F5F9;--fg2:#B6C0D2;--muted:#94A3B8;--line:#27304A;--pri:#818CF8;--pri-h:#A5B4FC;--pri-soft:#1E2347;--on-pri:#0B1020;--sec-soft:#2A2250;--sec-fg:#C4B5FD;--acc-soft:#14264A;--acc-fg:#93C5FD;--ok-soft:#10301F;--ok-fg:#86EFAC;--bad-soft:#3B1517;--bad-fg:#FCA5A5;--warn-soft:#3A2A0C;--warn-fg:#FCD34D;--dark:#070B16;--sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 4px 16px rgba(0,0,0,.35);--sh3:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;margin:0}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;font-style:normal;font-size:17px}
+.links{display:flex;gap:4px;margin-left:16px}
+.links a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--fg2)}
+.links a:hover{background:var(--pri-soft);color:var(--pri)}
+.links a[aria-current=page]{background:var(--pri-soft);color:var(--pri)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:10px 18px;font-weight:600;font-size:15px;min-height:44px;transition:background .15s,transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--pri);color:var(--on-pri)}.btn.p:hover{background:var(--pri-h)}
+.btn.s{background:var(--surface);border-color:var(--line);color:var(--fg)}.btn.s:hover{border-color:var(--pri);color:var(--pri)}
+.btn.g{background:transparent;color:var(--fg2)}.btn.g:hover{background:var(--pri-soft);color:var(--pri)}
+.btn.lg{padding:14px 24px;font-size:16px}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--pri)}
+.burger{display:none}
+.menu{display:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* generic */
+main{min-height:60vh;padding-block:32px 72px}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:16px;flex-wrap:wrap}
+.crumb a:hover{color:var(--pri);text-decoration:underline}
+.h1{font-size:clamp(28px,4vw,40px);line-height:1.2;font-weight:700;letter-spacing:-.5px;text-wrap:balance}
+.h2{font-size:clamp(22px,3vw,28px);line-height:1.3;font-weight:700;letter-spacing:-.3px}
+.lead{font-size:18px;color:var(--fg2);max-width:62ch}
+.sec{margin-top:64px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-h p{color:var(--fg2);margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+.t-PDF{background:var(--bad-soft);color:var(--bad-fg)}.t-Video{background:var(--sec-soft);color:var(--sec-fg)}.t-Artikel{background:var(--acc-soft);color:var(--acc-fg)}.t-Dokumentasi{background:var(--ok-soft);color:var(--ok-fg)}.t-Tutorial{background:var(--warn-soft);color:var(--warn-fg)}
+.tag{background:var(--pri-soft);color:var(--pri)}
+/* hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:64px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;font-weight:800;letter-spacing:-1.2px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero .lead{margin:20px 0 28px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:6px 6px 6px 16px;box-shadow:var(--sh2);position:relative}
+.search:focus-within{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft),var(--sh2)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--fg);padding:10px 0;outline:0}
+.search input::placeholder{color:var(--muted)}
+.search .x{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:8px}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh3);padding:8px;z-index:20}
+.sugg button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px}
+.sugg button:hover,.sugg button:focus-visible{background:var(--pri-soft)}
+.sugg small{color:var(--muted);display:block}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;color:var(--muted);font-size:14px}
+.quick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--fg2)}
+.quick button:hover{border-color:var(--pri);color:var(--pri)}
+.stack{display:grid;gap:14px}
+.mini{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mini:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.mini:nth-child(2){margin-left:32px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;font-size:15px}
+/* program cards */
+.pcard{padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s,border-color .15s;text-align:left;width:100%}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--pri)}
+.pcard h3{font-size:20px;font-weight:700}
+.pcard p{color:var(--fg2);font-size:14px}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--pri);font-weight:600;font-size:14px;padding-top:8px}
+/* resource card */
+.rcard{display:flex;flex-direction:column;gap:12px;padding:20px;transition:transform .15s,box-shadow .15s}
+.rcard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.rcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rcard h3{font-size:17px;font-weight:700;line-height:1.35}
+.rcard .course{font-size:13px;color:var(--muted);font-weight:500}
+.rcard .desc{font-size:14px;color:var(--fg2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rcard .foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.rcard .foot .btn{flex:1}
+.bm{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none;color:var(--fg2)}
+.bm:hover{border-color:var(--pri);color:var(--pri)}
+.bm[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.bm[aria-pressed=true] svg{fill:currentColor}
+.cats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cat{display:flex;flex-direction:column;gap:10px;padding:20px;align-items:flex-start;text-align:left;width:100%}
+.cat:hover{border-color:var(--pri);box-shadow:var(--sh2)}
+.cat b{font-size:16px}.cat span{font-size:13px;color:var(--muted)}
+/* explore */
+.ex{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:24px}
+.filters{padding:20px;align-self:start;position:sticky;top:92px;display:grid;gap:18px}
+label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+select{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+select:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 4px var(--pri-soft)}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--fg2);min-height:36px}
+.tbtn[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.active{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.active button{display:inline-flex;gap:6px;align-items:center;border:0;border-radius:999px;background:var(--pri-soft);color:var(--pri);padding:6px 12px;font-size:13px;font-weight:600}
+.empty{padding:56px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.fbtn{display:none}
+/* prodi */
+.phead{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:28px}
+.phead .ico{width:72px;height:72px;font-size:24px;border-radius:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;width:100%;text-align:left;border:0;background:transparent;border-bottom:1px solid var(--line)}
+.course-row:last-child{border-bottom:0}
+.course-row:hover{background:var(--pri-soft)}
+.course-row b{display:block;font-size:15px}.course-row small{color:var(--muted)}
+/* detail */
+.dt{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.dt .main{padding:32px;display:grid;gap:20px}
+.side{padding:24px;display:grid;gap:16px;position:sticky;top:92px}
+.facts{display:grid;gap:12px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:600;text-align:right}
+.lst{margin:0;padding-left:20px;color:var(--fg2);display:grid;gap:6px}
+/* profile */
+.pf{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+.av{width:88px;height:88px;border-radius:50%;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;font-size:32px;font-weight:800}
+.field{display:grid;gap:6px}
+.field input{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;width:100%}
+.field input:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 4px var(--pri-soft)}
+.field .err{color:var(--bad-fg);font-size:13px;font-weight:500}
+.field input[aria-invalid=true]{border-color:var(--bad-fg)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw button[role=switch]{width:48px;height:28px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none}
+.sw button[role=switch]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw button[aria-checked=true]{background:var(--pri)}.sw button[aria-checked=true]::after{transform:translateX(20px)}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+/* footer */
+footer{background:var(--dark);color:var(--on-dark2);padding-block:48px 32px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--on-dark);margin:0 0 12px;font-size:14px}
+footer a{display:block;padding:4px 0;font-size:14px}footer a:hover{color:#fff;text-decoration:underline}
+footer .logo{color:var(--on-dark)}
+footer .copy{border-top:1px solid #27304A;margin-top:32px;padding-top:20px;font-size:13px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--dark);color:var(--on-dark);padding:12px 18px;border-radius:14px;box-shadow:var(--sh3);display:flex;gap:12px;align-items:center;z-index:80;transition:.2s;max-width:calc(100% - 32px);font-size:14px;font-weight:600}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:transparent;color:#A5B4FC;font-weight:700;padding:4px 8px;border-radius:8px}
+/* spec */
+.spec{display:grid;gap:20px}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw-c{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px;background:var(--surface)}
+.sw-c i{display:block;height:52px}.sw-c div{padding:8px 10px}.sw-c b{display:block;font-size:13px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.flow .st{padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--pri);font-weight:600;font-size:14px;flex:1 1 140px;min-width:0}
+.flow .st small{display:block;color:var(--fg2);font-weight:500;margin-top:2px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:480px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+@media (max-width:1000px){
+ .links{display:none}.burger{display:grid}
+ .menu.on{display:grid;gap:4px;padding:8px 16px 16px;border-top:1px solid var(--line);background:var(--surface)}
+ .menu a{padding:12px 14px;border-radius:10px;font-weight:600}
+ .menu a:hover{background:var(--pri-soft)}
+ .hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:40px}
+ .stack{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.mini:nth-child(2){margin-left:0}
+ .dt,.pf{grid-template-columns:1fr}.side{position:static}
+ .ex{grid-template-columns:1fr}
+ .filters{position:static;display:none}.filters.on{display:grid}
+ .fbtn{display:inline-flex}
+ footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .nav .wrap{gap:10px;height:60px}.nav .hide-s{display:none}
+ .two{grid-template-columns:1fr}
+ .phead{grid-template-columns:1fr}
+ .dt .main{padding:20px}
+ footer .cols{grid-template-columns:1fr}
+ .sec{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Kompedia, ke beranda"><i>K</i>Kompedia</a>
+  <nav class="links" aria-label="Navigasi utama">
+   <a href="#home" data-n="home">Home</a><a href="#explore" data-n="explore">Explore</a><a href="#programs" data-n="programs">Programs</a><a href="#about" data-n="about">About</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="icon-btn hide-s" href="#bookmarks" aria-label="Materi tersimpan" id="navbm" style="position:relative"></a>
+  <a class="btn p" href="#profile" id="navauth">Get Started</a>
+  <button class="icon-btn burger" id="burger" aria-label="Buka menu" aria-expanded="false"></button>
+ </div>
+ <nav class="menu" id="menu" aria-label="Menu seluler">
+  <a href="#home">Home</a><a href="#explore">Explore</a><a href="#programs">Programs</a><a href="#about">About</a><a href="#bookmarks">Saved</a>
+ </nav>
+</header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const IC={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',filter:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',down:'<path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/>',check:'<path d="m5 12 5 5 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const P=[
+ {id:'si',n:'Sistem Informasi',en:'Information Systems',c:'SI',bg:'var(--pri-soft)',fg:'var(--pri)',d:'Menghubungkan teknologi dengan proses bisnis: analisis sistem, basis data, ERP, dan tata kelola TI.',courses:['Basis Data','Analisis & Perancangan Sistem','Enterprise Resource Planning','Manajemen Proyek TI']},
+ {id:'if',n:'Teknik Informatika',en:'Informatics Engineering',c:'IF',bg:'var(--sec-soft)',fg:'var(--sec-fg)',d:'Fokus pada rekayasa perangkat lunak, algoritma, kecerdasan buatan, dan pengembangan aplikasi.',courses:['Algoritma & Struktur Data','Pemrograman Web','Rekayasa Perangkat Lunak','Kecerdasan Buatan']},
+ {id:'ti',n:'Teknologi Informasi',en:'Information Technology',c:'TI',bg:'var(--acc-soft)',fg:'var(--acc-fg)',d:'Infrastruktur jaringan, komputasi awan, keamanan siber, dan administrasi sistem.',courses:['Jaringan Komputer','Keamanan Siber','Komputasi Awan','Sistem Operasi']},
+ {id:'sd',n:'Sains Data',en:'Data Science',c:'SD',bg:'var(--ok-soft)',fg:'var(--ok-fg)',d:'Mengolah data menjadi wawasan: statistika, machine learning, visualisasi, dan big data.',courses:['Statistika','Machine Learning','Visualisasi Data','Big Data']},
+ {id:'tk',n:'Teknik Komputer',en:'Computer Engineering',c:'TK',bg:'var(--warn-soft)',fg:'var(--warn-fg)',d:'Menggabungkan perangkat keras dan perangkat lunak: sistem digital, mikrokontroler, dan IoT.',courses:['Sistem Digital','Arsitektur Komputer','Mikrokontroler','Internet of Things']}];
+const TYPES=['PDF','Video','Artikel','Dokumentasi','Tutorial'];
+const R=[
+ ['r1','Pengantar SQL dan Normalisasi','Basis Data',['si','sd'],'PDF','Modul lengkap SELECT, JOIN, dan normalisasi 1NF sampai BCNF dengan contoh kasus toko online.','Modul kuliah','42 halaman','Bahasa Indonesia',2026,980],
+ ['r2','ERD dan Perancangan Basis Data','Basis Data',['si'],'Video','Rekaman kuliah membuat Entity Relationship Diagram dari studi kasus perpustakaan kampus.','Rekaman kuliah','48 menit','Bahasa Indonesia',2026,1260],
+ ['r3','Use Case dan Activity Diagram UML','Analisis & Perancangan Sistem',['si','if'],'Artikel','Panduan menggambar use case dan activity diagram dengan notasi UML 2.5.','Artikel','12 menit baca','Bahasa Indonesia',2025,640],
+ ['r4','Dasar Struktur Data: Stack dan Queue','Algoritma & Struktur Data',['if','ti','tk'],'Video','Penjelasan visual stack dan queue beserta implementasi dengan Python dan Java.','Kursus video','35 menit','English',2026,2150],
+ ['r5','MDN Web Docs: HTML & CSS Dasar','Pemrograman Web',['if','ti'],'Dokumentasi','Dokumentasi resmi untuk memulai HTML, CSS, dan layout responsif.','Dokumentasi resmi','Online','English',2026,3400],
+ ['r6','Membangun REST API dengan Node.js','Pemrograman Web',['if'],'Tutorial','Tutorial langkah demi langkah membuat REST API, autentikasi JWT, dan koneksi database.','Tutorial','2 jam','Bahasa Indonesia',2026,1780],
+ ['r7','Konfigurasi Subnetting dan VLAN','Jaringan Komputer',['ti','tk'],'PDF','Ringkasan perhitungan subnetting, VLSM, dan konfigurasi VLAN di Cisco Packet Tracer.','Modul praktikum','28 halaman','Bahasa Indonesia',2025,1420],
+ ['r8','Dasar Keamanan Siber: OWASP Top 10','Keamanan Siber',['ti','if'],'Artikel','Sepuluh risiko keamanan aplikasi web paling umum beserta cara mencegahnya.','Artikel','15 menit baca','English',2026,1890],
+ ['r9','Regresi Linier dari Nol','Machine Learning',['sd','if'],'Tutorial','Menghitung regresi linier dengan NumPy lalu membandingkan dengan scikit-learn.','Notebook Jupyter','90 menit','Bahasa Indonesia',2026,2600],
+ ['r10','Statistika Deskriptif untuk Data Science','Statistika',['sd','si'],'PDF','Ukuran pemusatan, penyebaran, dan distribusi data dengan latihan soal.','Modul kuliah','36 halaman','Bahasa Indonesia',2025,870],
+ ['r11','Membuat Dashboard dengan Matplotlib dan Plotly','Visualisasi Data',['sd'],'Video','Dari data mentah menjadi dashboard interaktif untuk laporan akhir semester.','Kursus video','52 menit','English',2026,1130],
+ ['r12','Arduino: Sensor dan Aktuator','Mikrokontroler',['tk'],'Tutorial','Membaca sensor suhu dan mengontrol servo dengan Arduino Uno.','Tutorial','1 jam','Bahasa Indonesia',2026,1050],
+ ['r13','Pengantar Docker dan Container','Komputasi Awan',['ti','if'],'Dokumentasi','Konsep image, container, dan volume dengan contoh Dockerfile.','Dokumentasi resmi','Online','English',2026,2380],
+ ['r14','Arsitektur CPU dan Pipeline','Arsitektur Komputer',['tk'],'PDF','Siklus fetch-decode-execute, pipeline, dan hazard dengan diagram.','Modul kuliah','31 halaman','Bahasa Indonesia',2024,720]
+].map(a=>({id:a[0],t:a[1],c:a[2],p:a[3],ty:a[4],d:a[5],src:a[6],len:a[7],lang:a[8],yr:a[9],pop:a[10]}));
+const CATS=[['PDF','Modul & slide','PDF'],['Video','Rekaman & kursus','Video'],['Artikel','Bacaan singkat','Artikel'],['Dokumentasi','Referensi resmi','Dokumentasi'],['Tutorial','Praktik langkah demi langkah','Tutorial']];
+const TI={PDF:'PDF',Video:'▶',Artikel:'A',Dokumentasi:'{ }',Tutorial:'↗'};
+const pn=id=>P.find(p=>p.id===id).n;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+let BM=new Set(),F={q:'',p:'',c:'',t:'',s:'pop'},loggedIn=false,prefs={a:true,b:false},profile={name:'Alya Rahma',email:'alya@kampus.ac.id',prodi:'if'};
+try{BM=new Set(JSON.parse(localStorage.getItem('kp-bm')||'[]'))}catch(e){BM=new Set(['r4'])}
+if(!BM.size)BM=new Set(['r4','r1']);
+const saveBM=()=>{try{localStorage.setItem('kp-bm',JSON.stringify([...BM]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tt;
+function toast(msg,undo){const t=$('#toast');t.innerHTML=`${ic('check')}<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Urungkan</button>':''}`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600);if(undo)$('#undo').onclick=()=>{undo();t.classList.remove('on')}}
+function toggleBM(id){const had=BM.has(id);had?BM.delete(id):BM.add(id);saveBM();navCount();
+ $$(`[data-bm="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',!had);b.setAttribute('aria-label',(had?'Simpan':'Hapus dari tersimpan')+': '+R.find(r=>r.id===id).t);const l=b.querySelector('span');if(l)l.textContent=had?'Simpan materi':'Tersimpan'});
+ toast(had?'Dihapus dari tersimpan':'Materi disimpan ke Bookmark',()=>toggleBM(id));
+ if(route()[0]==='bookmarks')render()}
+function navCount(){const n=$('#navbm');n.innerHTML=ic('bm')+(BM.size?`<span style="position:absolute;top:-6px;right:-6px;background:var(--pri);color:var(--on-pri);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center">${BM.size}</span>`:'');n.setAttribute('aria-label',`Materi tersimpan (${BM.size})`)}
+const bmBtn=(id,full)=>`<button class="${full?'btn s':'bm'}" data-bm="${id}" aria-pressed="${BM.has(id)}" aria-label="${BM.has(id)?'Hapus dari tersimpan':'Simpan'}: ${esc(R.find(r=>r.id===id).t)}" onclick="event.stopPropagation();toggleBM('${id}')">${ic('bm')}${full?`<span>${BM.has(id)?'Tersimpan':'Simpan materi'}</span>`:''}</button>`;
+const rcard=r=>`<article class="card rcard"><div class="top"><span class="chip t-${r.ty}">${r.ty}</span>${bmBtn(r.id)}</div><div><h3>${esc(r.t)}</h3><div class="course">${esc(r.c)} · ${r.p.map(pn).join(', ')}</div></div><p class="desc">${esc(r.d)}</p><div class="foot"><a class="btn s" href="#resource-${r.id}">View Resource</a></div></article>`;
+const pcard=p=>`<a class="card pcard" href="#prodi-${p.id}"><span class="ico" style="background:${p.bg};color:${p.fg}">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p><div class="meta"><span>${p.courses.length} mata kuliah · ${R.filter(r=>r.p.includes(p.id)).length} materi</span>${ic('arrow')}</div></a>`;
+const route=()=>(location.hash.slice(1)||'home').split('-').reduce((a,x,i)=>i===0?[x]:(a.length===1?[a[0],x]:[a[0],a[1]+'-'+x]),[]);
+const filtered=()=>{let l=R.filter(r=>(!F.p||r.p.includes(F.p))&&(!F.c||r.c===F.c)&&(!F.t||r.ty===F.t)&&(!F.q||(r.t+r.c+r.d+r.p.map(pn).join(' ')).toLowerCase().includes(F.q.toLowerCase())));
+ return l.sort((a,b)=>F.s==='new'?b.yr-a.yr||b.pop-a.pop:b.pop-a.pop)};
+function searchBox(id,ph,onGo){return `<div style="position:relative"><form class="search" role="search" id="${id}" autocomplete="off">${ic('search')}<input type="search" aria-label="Cari materi atau mata kuliah" placeholder="${ph}" id="${id}i"><button type="button" class="x" hidden aria-label="Hapus pencarian">${ic('x')}</button><button class="btn p" type="submit">Cari</button></form><div class="sugg" hidden role="listbox"></div></div>`}
+function wireSearch(id,go){const f=$('#'+id),i=$('input',f),x=$('.x',f),sg=f.parentElement.querySelector('.sugg');
+ const all=[...P.flatMap(p=>p.courses.map(c=>({k:'Mata kuliah',t:c,s:p.n,go:()=>go({c})}))),...R.map(r=>({k:r.ty,t:r.t,s:r.c,go:()=>location.hash='resource-'+r.id}))];
+ i.oninput=()=>{x.hidden=!i.value;const v=i.value.trim().toLowerCase();if(!v){sg.hidden=true;return}const m=all.filter(a=>(a.t+a.s).toLowerCase().includes(v)).slice(0,5);sg.hidden=false;sg.innerHTML=m.length?m.map((a,n)=>`<button type="button" data-n="${n}"><span class="chip tag">${a.k}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join(''):`<div style="padding:12px;color:var(--muted)">Tidak ada hasil untuk “${esc(i.value)}”. Coba kata kunci lain.</div>`;$$('button',sg).forEach(b=>b.onclick=()=>m[b.dataset.n].go())};
+ x.onclick=()=>{i.value='';x.hidden=true;sg.hidden=true;i.focus()};
+ f.onsubmit=e=>{e.preventDefault();go({q:i.value.trim()})};
+ i.onkeydown=e=>{if(e.key==='Escape')sg.hidden=true};
+ document.addEventListener('click',e=>{if(!f.parentElement.contains(e.target))sg.hidden=true},{once:false});return i}
+const goExplore=o=>{F={q:'',p:'',c:'',t:'',s:'pop',...o};if(location.hash==='#explore')render();else location.hash='explore'};
+window.goExplore=goExplore;
+const V={
+home(){const pop=[...R].sort((a,b)=>b.pop-a.pop).slice(0,4);
+ return `<section class="hero" style="margin:-32px calc(50% - 50vw) 0"><div class="wrap"><div><span class="chip tag">One Platform, All Computer Science Resources</span><h1 style="margin-top:16px">Semua materi kuliah komputer, <em>di satu tempat.</em></h1><p class="lead">Cari modul, video, dokumentasi, dan tutorial berdasarkan program studi dan mata kuliah. Tanpa berpindah dari satu platform ke platform lain.</p>${searchBox('hs','Cari materi atau mata kuliah, mis. “basis data”')}<div class="quick"><span>Populer:</span>${['Basis Data','Algoritma & Struktur Data','Jaringan Komputer','Machine Learning'].map(c=>`<button type="button" onclick="goExplore({c:'${c}'})">${c}</button>`).join('')}</div></div>
+ <div class="stack" aria-label="Contoh materi">${R.slice(3,6).map(r=>`<a class="card mini" href="#resource-${r.id}"><span class="ico t-${r.ty}">${TI[r.ty]}</span><span style="min-width:0"><b style="display:block;font-size:15px">${esc(r.t)}</b><small style="color:var(--muted)">${esc(r.c)}</small></span></a>`).join('')}</div></div></section>
+ <section class="sec"><div class="sec-h"><div><h2 class="h2">Pilih program studi</h2><p>Materi dikelompokkan sesuai mata kuliah di jurusanmu.</p></div><a class="btn g" href="#programs">Lihat semua ${ic('arrow')}</a></div><div class="grid">${P.map(pcard).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><div><h2 class="h2">Materi populer</h2><p>Paling banyak dibuka mahasiswa minggu ini.</p></div><a class="btn g" href="#explore">Jelajahi semua ${ic('arrow')}</a></div><div class="grid">${pop.map(rcard).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><div><h2 class="h2">Kategori pembelajaran</h2><p>Pilih format yang paling cocok dengan cara belajarmu.</p></div></div><div class="cats">${CATS.map(c=>`<button class="card cat" onclick="goExplore({t:'${c[2]}'})"><span class="ico t-${c[0]}">${TI[c[0]]}</span><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div></section>`},
+explore(){const l=filtered();const cs=[...new Set((F.p?P.filter(p=>p.id===F.p):P).flatMap(p=>p.courses))];
+ const act=[F.q&&['q',`“${F.q}”`],F.p&&['p',pn(F.p)],F.c&&['c',F.c],F.t&&['t',F.t]].filter(Boolean);
+ return `<h1 class="h1">Explore Resources</h1><p class="lead" style="margin-top:8px">Cari dan saring materi dari semua program studi.</p><div style="margin-top:24px">${searchBox('es','Cari judul, mata kuliah, atau topik')}</div>
+ <div class="ex"><aside class="card filters" id="flt" aria-label="Filter"><div><label class="l" for="fp">Program studi</label><select id="fp"><option value="">Semua program studi</option>${P.map(p=>`<option value="${p.id}" ${F.p===p.id?'selected':''}>${p.n}</option>`).join('')}</select></div><div><label class="l" for="fc">Mata kuliah</label><select id="fc"><option value="">Semua mata kuliah</option>${cs.map(c=>`<option ${F.c===c?'selected':''}>${c}</option>`).join('')}</select></div><div><span class="l" style="font-weight:600;font-size:14px;margin-bottom:6px;display:block">Jenis materi</span><div class="types">${TYPES.map(t=>`<button class="tbtn" data-t="${t}" aria-pressed="${F.t===t}">${t}</button>`).join('')}</div></div><button class="btn s" id="reset" ${act.length?'':'disabled style="opacity:.5"'}>Reset filter</button></aside>
+ <section aria-live="polite"><div class="bar"><div style="display:flex;gap:10px;align-items:center"><button class="btn s fbtn" id="ftog">${ic('filter')}Filter</button><b>${l.length} materi ditemukan</b></div><div style="display:flex;gap:8px;align-items:center"><label for="so" style="font-size:14px;color:var(--muted)">Urutkan</label><select id="so" style="width:auto"><option value="pop" ${F.s==='pop'?'selected':''}>Terpopuler</option><option value="new" ${F.s==='new'?'selected':''}>Terbaru</option></select></div></div>
+ ${act.length?`<div class="active">${act.map(a=>`<button data-x="${a[0]}" aria-label="Hapus filter ${esc(a[1])}">${esc(a[1])} ${ic('x')}</button>`).join('')}</div>`:''}
+ ${l.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">${l.map(rcard).join('')}</div>`:`<div class="card empty"><span class="ico tag" style="width:56px;height:56px">${ic('search')}</span><h3 class="h2" style="font-size:20px">Belum ada materi yang cocok</h3><p style="color:var(--fg2);max-width:40ch">Kurangi filter atau coba kata kunci yang lebih umum.</p><button class="btn p" id="reset2">Reset filter</button></div>`}</section></div>`},
+programs(){return `<h1 class="h1">Program Studi</h1><p class="lead" style="margin-top:8px">Lima program studi di bidang komputer dan teknologi. Pilih satu untuk melihat mata kuliah dan materinya.</p><div class="grid" style="margin-top:32px">${P.map(pcard).join('')}</div>`},
+prodi(id){const p=P.find(x=>x.id===id);if(!p)return V.programs();const rs=R.filter(r=>r.p.includes(id)).sort((a,b)=>b.pop-a.pop);const rel=P.filter(x=>x.id!==id).slice(0,3);
+ return `<nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a>/<a href="#programs">Programs</a>/<span>${p.n}</span></nav>
+ <div class="card phead"><span class="ico" style="background:${p.bg};color:${p.fg}">${p.c}</span><div><span class="chip tag">${p.en}</span><h1 class="h1" style="margin-top:8px">${p.n}</h1><p class="lead" style="margin-top:8px">${p.d}</p></div></div>
+ <div class="two sec" style="margin-top:32px;align-items:start"><section><h2 class="h2" style="margin-bottom:16px">Mata kuliah</h2><div class="card" style="overflow:hidden">${p.courses.map(c=>{const n=R.filter(r=>r.c===c).length;return `<button class="course-row" onclick="goExplore({p:'${id}',c:'${c}'})"><span><b>${c}</b><small>${n} materi tersedia</small></span>${ic('arrow')}</button>`}).join('')}</div></section>
+ <section><h2 class="h2" style="margin-bottom:16px">Kategori materi</h2><div class="card" style="padding:20px;display:grid;gap:12px">${TYPES.map(t=>{const n=rs.filter(r=>r.ty===t).length;return `<button class="course-row" style="border:1px solid var(--line);border-radius:12px" ${n?'':'disabled style="opacity:.5;border:1px solid var(--line);border-radius:12px"'} onclick="goExplore({p:'${id}',t:'${t}'})"><span style="display:flex;gap:10px;align-items:center"><span class="chip t-${t}">${t}</span></span><span style="color:var(--muted);font-weight:600">${n}</span></button>`}).join('')}</div></section></div>
+ <section class="sec"><div class="sec-h"><div><h2 class="h2">Rekomendasi sumber belajar</h2><p>Materi terpopuler untuk ${p.n}.</p></div><button class="btn g" onclick="goExplore({p:'${id}'})">Lihat semua ${ic('arrow')}</button></div><div class="grid">${rs.slice(0,4).map(rcard).join('')}</div></section>
+ <section class="sec"><h2 class="h2" style="margin-bottom:16px">Program studi lain</h2><div class="grid">${rel.map(pcard).join('')}</div></section>`},
+resource(id){const r=R.find(x=>x.id===id);if(!r)return V.explore();const sim=R.filter(x=>x.id!==id&&(x.c===r.c||x.p.some(p=>r.p.includes(p)))).slice(0,3);
+ return `<nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a>/<a href="#explore">Explore</a>/<span>${esc(r.c)}</span></nav>
+ <div class="dt"><article class="card main"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip t-${r.ty}">${r.ty}</span>${r.p.map(p=>`<a class="chip tag" href="#prodi-${p}">${pn(p)}</a>`).join('')}</div><h1 class="h1">${esc(r.t)}</h1><p class="lead">${esc(r.d)}</p>
+ <div><h2 class="h3" style="font-size:18px;margin-bottom:8px">Isi materi</h2><ul class="lst"><li>Penjelasan konsep utama dengan contoh kasus nyata</li><li>Latihan mandiri dan pembahasan singkat</li><li>Daftar referensi lanjutan untuk ujian dan tugas</li></ul></div>
+ <div><h2 class="h3" style="font-size:18px;margin-bottom:8px">Cocok untuk</h2><p style="color:var(--fg2)">Mahasiswa semester awal hingga menengah yang sedang menempuh mata kuliah ${esc(r.c)}.</p></div></article>
+ <aside class="card side" aria-label="Informasi materi"><a class="btn p lg" href="#" onclick="event.preventDefault();toast('Membuka sumber materi di tab baru (simulasi)')">${r.ty==='Video'?'Tonton materi':r.ty==='PDF'?'Unduh materi':'Buka materi'} ${ic(r.ty==='PDF'?'down':'ext')}</a>${bmBtn(r.id,true)}
+ <dl class="facts"><div><dt>Mata kuliah</dt><dd>${esc(r.c)}</dd></div><div><dt>Sumber</dt><dd>${r.src}</dd></div><div><dt>Durasi / ukuran</dt><dd>${r.len}</dd></div><div><dt>Bahasa</dt><dd>${r.lang}</dd></div><div><dt>Diperbarui</dt><dd>${r.yr}</dd></div></dl></aside></div>
+ <section class="sec"><div class="sec-h"><div><h2 class="h2">Materi serupa</h2><p>Dari mata kuliah atau program studi yang sama.</p></div></div><div class="grid">${sim.map(rcard).join('')}</div></section>`},
+bookmarks(){const l=R.filter(r=>BM.has(r.id));
+ return `<h1 class="h1">Materi Tersimpan</h1><p class="lead" style="margin-top:8px">Koleksi materi favoritmu. Tersimpan di perangkat ini.</p><div style="margin-top:32px">${l.length?`<p style="margin-bottom:16px;color:var(--muted)"><b style="color:var(--fg)">${l.length}</b> materi</p><div class="grid">${l.map(rcard).join('')}</div>`:`<div class="card empty"><span class="ico tag" style="width:56px;height:56px">${ic('bm')}</span><h2 class="h2" style="font-size:20px">Belum ada materi tersimpan</h2><p style="color:var(--fg2);max-width:42ch">Tekan ikon bookmark pada materi mana pun untuk menyimpannya di sini.</p><a class="btn p" href="#explore">Jelajahi materi</a></div>`}</div>`},
+profile(){const l=R.filter(r=>BM.has(r.id)),pr=P.find(p=>p.id===profile.prodi);
+ return `<h1 class="h1">Profil</h1><div class="pf" style="margin-top:28px"><aside class="card" style="padding:28px;display:grid;gap:12px;justify-items:start"><div class="av" aria-hidden="true">${profile.name[0]}</div><div><h2 class="h2" style="font-size:22px">${esc(profile.name)}</h2><p style="color:var(--muted);font-size:14px">${esc(profile.email)}</p></div><span class="chip tag">${pr.n}</span><div style="display:flex;gap:24px;margin-top:8px"><div><b style="font-size:24px">${l.length}</b><div style="font-size:13px;color:var(--muted)">Tersimpan</div></div><div><b style="font-size:24px">${pr.courses.length}</b><div style="font-size:13px;color:var(--muted)">Mata kuliah</div></div></div></aside>
+ <div style="display:grid;gap:24px;min-width:0"><section class="card" style="padding:28px"><h2 class="h2" style="font-size:20px;margin-bottom:16px">Pengaturan akun</h2><form id="pf" style="display:grid;gap:16px" novalidate><div class="two"><div class="field"><label class="l" for="pn" style="margin:0">Nama lengkap</label><input id="pn" value="${esc(profile.name)}" autocomplete="name"><span class="err" hidden></span></div><div class="field"><label class="l" for="pe" style="margin:0">Email kampus</label><input id="pe" type="email" value="${esc(profile.email)}" autocomplete="email"><span class="err" hidden></span></div></div><div class="field"><label class="l" for="pp" style="margin:0">Program studi</label><select id="pp">${P.map(p=>`<option value="${p.id}" ${p.id===profile.prodi?'selected':''}>${p.n}</option>`).join('')}</select></div>
+ <div><div class="sw"><span><b>Notifikasi materi baru</b><br><small style="color:var(--muted)">Kabari saya saat ada materi baru di mata kuliahku</small></span><button type="button" role="switch" aria-checked="${prefs.a}" aria-label="Notifikasi materi baru" data-k="a"></button></div><div class="sw" style="border:0"><span><b>Ringkasan mingguan</b><br><small style="color:var(--muted)">Kirim materi populer tiap Senin</small></span><button type="button" role="switch" aria-checked="${prefs.b}" aria-label="Ringkasan mingguan" data-k="b"></button></div></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn p" type="submit">Simpan perubahan</button><button class="btn s" type="button" id="lo">Keluar</button></div></form></section>
+ <section><div class="sec-h" style="margin-bottom:16px"><h2 class="h2" style="font-size:20px">Bookmark terbaru</h2><a class="btn g" href="#bookmarks">Lihat semua ${ic('arrow')}</a></div>${l.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${l.slice(0,3).map(rcard).join('')}</div>`:'<div class="card empty"><p style="color:var(--fg2)">Belum ada bookmark.</p></div>'}</section></div></div>`},
+about(){return `<h1 class="h1">Tentang Kompedia</h1><p class="lead" style="margin-top:8px">Direktori materi kuliah untuk mahasiswa komputer dan teknologi, disusun berdasarkan program studi dan mata kuliah.</p>
+ <div class="grid sec" style="margin-top:32px">${[['Terkumpul','Modul, video, dokumentasi, dan tutorial ada dalam satu direktori.'],['Terstruktur','Setiap materi terhubung ke mata kuliah dan program studi.'],['Cepat dicari','Pencarian dan filter mengurangi langkah menuju materi yang dibutuhkan.']].map(a=>`<div class="card" style="padding:24px"><h3 style="font-size:18px;margin-bottom:6px">${a[0]}</h3><p style="color:var(--fg2)">${a[1]}</p></div>`).join('')}</div>
+ <p style="margin-top:32px"><a class="btn p" href="#spec">Lihat spesifikasi desain (IMK)</a></p>`},
+spec(){const col=[['Primary','#4F46E5','var(--pri)'],['Primary hover','#4338CA','var(--pri-h)'],['Secondary (soft purple)','#EDE9FE','var(--sec-soft)'],['Accent (soft blue)','#EFF6FF','var(--acc-soft)'],['Background','#F8FAFC','var(--bg)'],['Surface','#FFFFFF','var(--surface)'],['Text','#0F172A','var(--fg)'],['Text secondary','#475569','var(--fg2)']];
+ return `<nav class="crumb"><a href="#about">About</a>/<span>Spesifikasi desain</span></nav><h1 class="h1">Spesifikasi Desain Kompedia</h1><p class="lead" style="margin-top:8px">Information architecture, user flow, design system, dan aturan responsif. Dapat dipakai langsung untuk membangun frame di Figma.</p>
+ <div class="spec" style="margin-top:32px">
+ <section class="card" style="padding:24px"><h2 class="h2" style="font-size:20px;margin-bottom:12px">1. Information architecture</h2><div class="tbl"><table><tr><th>Level 1</th><th>Level 2</th><th>Frame Figma</th></tr><tr><td>Home</td><td>Hero + search, Program, Populer, Kategori, Footer</td><td>01 Homepage</td></tr><tr><td>Explore</td><td>Search, filter (prodi, mata kuliah, jenis), sort, grid</td><td>02 Explore Resources</td></tr><tr><td>Programs</td><td>Daftar 5 prodi → Detail prodi (mata kuliah, kategori, rekomendasi)</td><td>03 Program Studi, 04 Detail Program Studi</td></tr><tr><td>Resource Detail</td><td>Info, akses, bookmark, materi serupa</td><td>05 Resource Detail</td></tr><tr><td>Bookmark</td><td>Daftar materi tersimpan, empty state</td><td>06 Bookmark</td></tr><tr><td>Profile</td><td>Info pengguna, prodi, bookmark, pengaturan</td><td>07 User Profile</td></tr><tr><td>About</td><td>Tentang, spesifikasi</td><td>Opsional</td></tr></table></div></section>
+ <section class="card" style="padding:24px"><h2 class="h2" style="font-size:20px;margin-bottom:12px">2. User flow utama</h2><div class="flow"><div class="st">Home<small>Buka beranda</small></div><div class="st">Pilih prodi<small>Klik card program</small></div><div class="st">Pilih mata kuliah<small>Dari daftar di detail prodi</small></div><div class="st">Cari materi<small>Explore, filter terisi otomatis</small></div><div class="st">Detail materi<small>View Resource</small></div><div class="st">Bookmark<small>Toast + undo, badge di navbar</small></div></div><p style="margin-top:12px;color:var(--fg2);font-size:14px">Jalur alternatif: search bar di Home atau Explore dengan saran otomatis langsung ke materi atau mata kuliah. Maksimal 3 klik dari Home ke detail materi.</p></section>
+ <section class="card" style="padding:24px"><h2 class="h2" style="font-size:20px;margin-bottom:12px">3. Design system</h2><div class="sw-grid">${col.map(c=>`<div class="sw-c"><i style="background:${c[2]};border-bottom:1px solid var(--line)"></i><div><b>${c[0]}</b>${c[1]}</div></div>`).join('')}</div>
+ <div class="tbl" style="margin-top:20px"><table><tr><th>Token</th><th>Nilai</th></tr><tr><td>Font</td><td>Plus Jakarta Sans (400, 500, 600, 700, 800)</td></tr><tr><td>Skala teks</td><td>Hero 56/64 · H1 40/48 · H2 28/36 · H3 20/28 · Body 16/24 · Small 14/20 · Caption 12/16</td></tr><tr><td>Spacing</td><td>4, 8, 12, 16, 24, 32, 48, 64, 96</td></tr><tr><td>Radius</td><td>Chip 999 · Button 12 · Card 16 · Container 24</td></tr><tr><td>Shadow</td><td>sm 0 1 2 6% · md 0 4 16 8% · lg 0 12 32 12%</td></tr><tr><td>Grid desktop</td><td>1440 frame, container 1200, 12 kolom, gutter 24</td></tr></table></div>
+ <p style="margin:16px 0 8px;font-weight:600">Komponen reusable</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn p">Button Primary</button><button class="btn s">Secondary</button><button class="btn g">Ghost</button>${TYPES.map(t=>`<span class="chip t-${t}">${t}</span>`).join('')}<span class="bm" aria-hidden="true">${ic('bm')}</span><span class="bm" style="background:var(--pri);color:var(--on-pri)" aria-hidden="true">${ic('bm').replace('<svg','<svg style="fill:currentColor"')}</span></div><p style="margin-top:12px;color:var(--fg2);font-size:14px">Komponen: Navbar, Search Bar, Filter (select, toggle chip), Program Card, Resource Card, Type Badge, Bookmark Button, Breadcrumb, Toast, Empty State, Form Field, Switch, Footer. Varian dan state: default, hover, focus, pressed, disabled, error.</p></section>
+ <section class="card" style="padding:24px"><h2 class="h2" style="font-size:20px;margin-bottom:12px">4. Responsive</h2><div class="tbl"><table><tr><th>Layout</th><th>Lebar</th><th>Perilaku</th></tr><tr><td>Desktop</td><td>1440</td><td>Navbar penuh, grid 4 kolom, filter sidebar 260px, detail 2 kolom</td></tr><tr><td>Tablet</td><td>768</td><td>Burger menu, grid 2 kolom, filter dalam panel yang dibuka tombol Filter</td></tr><tr><td>Mobile</td><td>390</td><td>Grid 1 kolom, tombol minimal 44px, bookmark tetap terlihat, gutter 16</td></tr></table></div></section>
+ <section class="card" style="padding:24px"><h2 class="h2" style="font-size:20px;margin-bottom:12px">5. Penerapan prinsip IMK</h2><div class="tbl"><table><tr><th>Prinsip</th><th>Wujud di desain</th></tr><tr><td>Consistency</td><td>Navbar, card, tombol, dan badge sama di semua halaman</td></tr><tr><td>Visibility</td><td>Menu aktif ditandai, jumlah hasil, filter aktif tampil sebagai chip, badge jumlah bookmark</td></tr><tr><td>Feedback</td><td>Hover, focus ring, status bookmark, toast konfirmasi</td></tr><tr><td>User control</td><td>Hapus filter satu per satu, Reset, Urungkan bookmark, tombol clear di search</td></tr><tr><td>Error prevention</td><td>Validasi form profil, tombol Reset nonaktif saat tidak ada filter, empty state dengan jalan keluar</td></tr><tr><td>Recognition</td><td>Warna dan label tetap per jenis materi, ikon dengan teks</td></tr><tr><td>Accessibility</td><td>Kontras teks minimal 4.5:1, target sentuh 44px, label form, aria pada toggle dan bookmark</td></tr><tr><td>Simplicity</td><td>Filter dari halaman prodi terisi otomatis, saran pencarian langsung membuka materi</td></tr></table></div></section></div>`}};
+function render(){const [r,a]=route();
+ $$('[data-n]').forEach(x=>x.removeAttribute('aria-current'));const act={home:'home',explore:'explore',resource:'explore',programs:'programs',prodi:'programs',about:'about',spec:'about'}[r];const l=$(`.links [data-n="${act}"]`);if(l)l.setAttribute('aria-current','page');
+ const view=V[r]||V.home;app.innerHTML=view(a);
+ if(r==='home'){const f=window.goExplore;wireSearch('hs',o=>goExplore(o))}
+ if(r==='explore')wireExplore();
+ if(r==='profile')wireProfile();
+ if(!$('footer')){}
+ document.title='Kompedia';window.scrollTo(0,0);$('#menu').classList.remove('on');$('#burger').setAttribute('aria-expanded','false');
+ let ft=$('footer');if(!ft){ft=document.createElement('footer');ft.innerHTML=`<div class="wrap"><div class="cols"><div><a class="logo" href="#home"><i>K</i>Kompedia</a><p style="margin-top:12px;font-size:14px;max-width:34ch">One Platform, All Computer Science Resources. Direktori materi kuliah untuk mahasiswa komputer dan teknologi.</p></div><div><h4>Jelajahi</h4><a href="#home">Home</a><a href="#explore">Explore</a><a href="#programs">Programs</a><a href="#about">About</a></div><div><h4>Program studi</h4>${P.map(p=>`<a href="#prodi-${p.id}">${p.n}</a>`).join('')}</div><div><h4>Akun</h4><a href="#profile">Profil</a><a href="#bookmarks">Materi tersimpan</a><a href="#spec">Spesifikasi desain</a></div></div><div class="copy">© 2026 Kompedia. Proyek mata kuliah Interaksi Manusia dan Komputer.</div></div>`;document.body.appendChild(ft)}}
+function wireExplore(){const i=wireSearch('es',o=>{F={...F,q:'',c:'',...o};render()});i.value=F.q;$('.x',$('#es')).hidden=!F.q;
+ $('#fp').onchange=e=>{F.p=e.target.value;F.c='';render()};$('#fc').onchange=e=>{F.c=e.target.value;render()};$('#so').onchange=e=>{F.s=e.target.value;render()};
+ $$('.tbtn').forEach(b=>b.onclick=()=>{F.t=F.t===b.dataset.t?'':b.dataset.t;render()});
+ $$('[data-x]').forEach(b=>b.onclick=()=>{F[b.dataset.x]='';render()});
+ const rs=()=>{F={q:'',p:'',c:'',t:'',s:F.s};render()};$('#reset').onclick=rs;const r2=$('#reset2');if(r2)r2.onclick=rs;
+ $('#ftog').onclick=()=>{const f=$('#flt');f.classList.toggle('on')}}
+function wireProfile(){$$('[role=switch]').forEach(b=>b.onclick=()=>{prefs[b.dataset.k]=!prefs[b.dataset.k];b.setAttribute('aria-checked',prefs[b.dataset.k])});
+ $('#lo').onclick=()=>{loggedIn=false;toast('Kamu sudah keluar');location.hash='home'};
+ $('#pf').onsubmit=e=>{e.preventDefault();let ok=true;const n=$('#pn'),m=$('#pe');
+  const chk=(el,bad,msg)=>{const er=el.nextElementSibling;el.setAttribute('aria-invalid',bad);er.hidden=!bad;er.textContent=bad?msg:'';if(bad)ok=false};
+  chk(n,n.value.trim().length<2,'Nama minimal 2 karakter.');chk(m,!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value),'Masukkan email yang valid, mis. nama@kampus.ac.id.');
+  if(ok){profile={name:n.value.trim(),email:m.value.trim(),prodi:$('#pp').value};toast('Perubahan profil disimpan');render()}else $('[aria-invalid=true]').focus()}}
+$('#burger').innerHTML=ic('menu');
+$('#burger').onclick=()=>{const m=$('#menu'),on=m.classList.toggle('on');$('#burger').setAttribute('aria-expanded',on);$('#burger').innerHTML=ic(on?'x':'menu')};
+addEventListener('hashchange',()=>{const r=route()[0];if(r==='explore'&&!window.__keep){}render()});
+navCount();render();
+</script>
+
+</body></html>
